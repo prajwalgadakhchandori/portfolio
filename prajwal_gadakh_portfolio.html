@@ -1,507 +1,1153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Prajwal Gadakh — Java Developer</title>
-<style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --bg:#0a0a0f;
-    --surface:#13131a;
-    --card:#1a1a24;
-    --border:#2a2a3a;
-    --accent:#4fffb0;
-    --accent2:#7c6dff;
-    --text:#f0f0f5;
-    --muted:#7a7a9a;
-    --tag-bg:#1e1e30;
-    --mono:'Space Mono',monospace;
-    --sans:'Syne',sans-serif;
-  }
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prajwal Gadakh — Java & Backend Developer</title>
+  <meta name="description" content="Portfolio of Prajwal Gadakh, Java & Backend Developer with 3+ years of experience architecting scalable microservices, high-throughput REST APIs, and enterprise backend systems." />
 
-  /* noise overlay */
-  body::before{
-    content:'';position:fixed;inset:0;
-    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events:none;z-index:0;opacity:.4;
-  }
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  /* NAV */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-  .logo{font-family:var(--mono);font-size:.85rem;color:var(--accent);letter-spacing:.1em}
-  .nav-links{display:flex;gap:2rem;list-style:none}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:.05em;transition:color .2s}
-  .nav-links a:hover{color:var(--accent)}
-  .hire-btn{background:var(--accent);color:#0a0a0f;padding:.45rem 1.2rem;border-radius:4px;font-family:var(--mono);font-size:.8rem;font-weight:700;text-decoration:none;letter-spacing:.05em;transition:opacity .2s}
-  .hire-btn:hover{opacity:.85}
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              bg: '#0B0F17',
+              surface: '#111827',
+              card: '#161E2E',
+              border: 'rgba(255, 255, 255, 0.08)',
+            },
+            accent: {
+              DEFAULT: '#3B82F6',
+              hover: '#2563EB',
+              emerald: '#10B981',
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-  /* SECTIONS */
-  section{position:relative;z-index:1;padding:6rem 4rem}
-  .container{max-width:1100px;margin:0 auto}
+  <style>
+    /* Subtle scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-  /* HERO */
-  #hero{min-height:100vh;display:flex;align-items:center;padding-top:8rem}
-  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  .hero-tag{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em;margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
-  .hero-tag::before{content:'';display:block;width:24px;height:1px;background:var(--accent)}
-  h1{font-size:clamp(2.8rem,5vw,4.5rem);font-weight:800;line-height:1.05;letter-spacing:-.02em}
-  h1 span{color:var(--accent);display:block}
-  .hero-sub{color:var(--muted);font-size:1.05rem;margin:1.5rem 0 2.5rem;max-width:400px;line-height:1.7}
-  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
-  .btn-primary{background:var(--accent);color:#0a0a0f;padding:.8rem 2rem;border-radius:4px;font-family:var(--mono);font-size:.85rem;font-weight:700;text-decoration:none;letter-spacing:.05em;transition:all .2s;border:none;cursor:pointer}
-  .btn-primary:hover{opacity:.85;transform:translateY(-2px)}
-  .btn-outline{border:1px solid var(--border);color:var(--text);padding:.8rem 2rem;border-radius:4px;font-family:var(--mono);font-size:.85rem;text-decoration:none;letter-spacing:.05em;transition:all .2s}
-  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    /* Subtle grid background pattern for hero */
+    .bg-grid-dark {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .bg-grid-light {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    }
 
-  /* terminal card */
-  .terminal{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-family:var(--mono);font-size:.8rem}
-  .term-bar{background:#1e1e28;padding:.6rem 1rem;display:flex;gap:.4rem;align-items:center}
-  .dot{width:10px;height:10px;border-radius:50%}
-  .dot.r{background:#ff5f57}.dot.y{background:#ffbd2e}.dot.g{background:#28c941}
-  .term-body{padding:1.5rem;line-height:2}
-  .term-prompt{color:var(--accent)}
-  .term-cmd{color:var(--text)}
-  .term-out{color:var(--muted)}
-  .term-highlight{color:var(--accent2)}
-
-  /* STATS */
-  #stats{padding:3rem 4rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1100px;margin:0 auto;text-align:center}
-  .stat-num{font-size:2.5rem;font-weight:800;color:var(--accent);font-family:var(--mono)}
-  .stat-label{font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-top:.25rem}
-
-  /* ABOUT / SKILLS */
-  .section-label{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-  .section-label::before{content:'';display:block;width:24px;height:1px;background:var(--accent)}
-  h2{font-size:2rem;font-weight:800;margin-bottom:2rem;letter-spacing:-.02em}
-
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
-  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.25rem;transition:border-color .2s,transform .2s}
-  .skill-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
-  .skill-icon{font-size:1.5rem;margin-bottom:.75rem}
-  .skill-name{font-weight:700;font-size:.95rem;margin-bottom:.5rem}
-  .skill-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem}
-  .tag{background:var(--tag-bg);color:var(--muted);font-size:.7rem;font-family:var(--mono);padding:.2rem .55rem;border-radius:3px;border:1px solid var(--border)}
-
-  /* EXPERIENCE */
-  .exp-list{display:flex;flex-direction:column;gap:2rem}
-  .exp-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:2rem;position:relative;overflow:hidden;transition:border-color .2s}
-  .exp-card:hover{border-color:var(--accent2)}
-  .exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:3px 0 0 3px}
-  .exp-meta{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-  .exp-role{font-size:1.1rem;font-weight:700}
-  .exp-company{color:var(--accent);font-family:var(--mono);font-size:.85rem;margin-top:.2rem}
-  .exp-date{font-family:var(--mono);font-size:.75rem;color:var(--muted);background:var(--tag-bg);padding:.3rem .7rem;border-radius:4px;border:1px solid var(--border);white-space:nowrap}
-  .exp-bullets{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.6rem}
-  .exp-bullets li{color:var(--muted);font-size:.9rem;padding-left:1.2rem;position:relative}
-  .exp-bullets li::before{content:'▸';color:var(--accent);position:absolute;left:0}
-
-  /* ACHIEVEMENTS */
-  .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
-  .ach-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:all .2s}
-  .ach-card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .ach-num{font-size:2rem;font-weight:800;font-family:var(--mono);color:var(--accent);line-height:1}
-  .ach-desc{color:var(--muted);font-size:.88rem;margin-top:.5rem;line-height:1.5}
-
-  /* PROJECTS */
-  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
-  .proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.75rem;transition:all .2s}
-  .proj-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
-  .proj-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
-  .proj-title{font-weight:700;font-size:1rem}
-  .proj-badge{font-family:var(--mono);font-size:.65rem;background:rgba(124,109,255,.15);color:var(--accent2);padding:.2rem .55rem;border-radius:3px;border:1px solid rgba(124,109,255,.3)}
-  .proj-desc{color:var(--muted);font-size:.88rem;line-height:1.6;margin-bottom:1rem}
-
-  /* HIRE ME */
-  #hire{background:linear-gradient(135deg,#0f1a14 0%,#0a0a0f 50%,#100f1a 100%);border-top:1px solid var(--border)}
-  .hire-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:4rem;text-align:center;position:relative;overflow:hidden}
-  .hire-box::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(79,255,176,.08) 0%,transparent 70%);pointer-events:none}
-  .hire-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:1rem;letter-spacing:-.02em}
-  .hire-title em{color:var(--accent);font-style:normal}
-  .hire-sub{color:var(--muted);font-size:1rem;margin-bottom:2.5rem;max-width:520px;margin-left:auto;margin-right:auto}
-  .hire-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-  .hire-email{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:2rem}
-  .hire-email a{color:var(--accent);text-decoration:none}
-  .hire-email a:hover{text-decoration:underline}
-
-  /* CONTACT */
-  .contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
-  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;text-decoration:none;color:var(--text);transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:.5rem}
-  .contact-card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .contact-icon{font-size:1.5rem}
-  .contact-label{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
-  .contact-val{font-size:.88rem;font-weight:600;word-break:break-all}
-
-  /* FOOTER */
-  footer{border-top:1px solid var(--border);padding:2rem 4rem;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.75rem}
-
-  /* ANIMATIONS */
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-  .cursor{animation:blink 1s step-end infinite;color:var(--accent)}
-
-  @media(max-width:768px){
-    nav{padding:1rem 1.5rem}
-    section,#stats{padding:4rem 1.5rem}
-    .hero-grid{grid-template-columns:1fr;gap:2rem}
-    .stats-grid{grid-template-columns:repeat(2,1fr)}
-    footer{padding:2rem 1.5rem}
-    .hire-box{padding:2rem}
-    .nav-links{display:none}
-  }
-</style>
+    /* Toast transition */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-white text-slate-900 dark:bg-[#0B0F17] dark:text-[#F8FAFC] font-sans antialiased selection:bg-blue-500/20 selection:text-blue-600 dark:selection:text-blue-400 transition-colors duration-300 overflow-x-hidden">
 
-<!-- NAV -->
-<nav>
-  <span class="logo">PG.dev</span>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a class="hire-btn" href="mailto:prajwalgadakh.4455@gmail.com">Hire Me →</a>
-</nav>
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-[#0B0F17]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-white/[0.08] transition-colors duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main Navigation">
+      <!-- Brand Monogram -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-sm font-semibold flex items-center justify-center tracking-tight group-hover:bg-blue-600 dark:group-hover:bg-blue-500 dark:group-hover:text-white transition-colors">
+          PG
+        </span>
+        <span class="font-semibold text-sm sm:text-base tracking-tight text-slate-900 dark:text-slate-100">
+          Prajwal Gadakh
+        </span>
+      </a>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-tag">Available for Work</div>
-        <h1>Prajwal<span>Gadakh</span></h1>
-        <p class="hero-sub">Java & Backend Developer with 3+ years crafting high-performance microservices, RESTful APIs, and enterprise systems that scale. I don't just write code — I solve bottlenecks.</p>
-        <div class="hero-cta">
-          <a class="btn-primary" href="mailto:prajwalgadakh.4455@gmail.com">Hire Me Now</a>
-          <a class="btn-outline" href="#experience">View Work</a>
-        </div>
+      <!-- Desktop Nav Links -->
+      <ul class="hidden md:flex items-center gap-1" id="desktop-nav">
+        <li><a href="#about" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="#experience" data-nav="experience" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Experience</a></li>
+        <li><a href="#projects" data-nav="projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a></li>
+        <li><a href="#education" data-nav="education" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Education</a></li>
+        <li><a href="#contact" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Right Controls: Theme Toggle, CTA, Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Light/Dark Theme Toggle -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle Light and Dark Mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Primary Nav CTA -->
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F17]"
+        >
+          Get in Touch
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        >
+          <svg id="menu-open-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
       </div>
-      <div class="terminal">
-        <div class="term-bar">
-          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-        </div>
-        <div class="term-body">
-          <div><span class="term-prompt">$ </span><span class="term-cmd">whoami</span></div>
-          <div class="term-out">Prajwal Gadakh — Java Developer</div>
-          <div style="margin-top:.5rem"><span class="term-prompt">$ </span><span class="term-cmd">cat skills.txt</span></div>
-          <div class="term-out">→ <span class="term-highlight">Java</span> | Spring Boot | Microservices</div>
-          <div class="term-out">→ <span class="term-highlight">REST APIs</span> | Hibernate | JWT</div>
-          <div class="term-out">→ <span class="term-highlight">MySQL</span> | MongoDB | SQL Server</div>
-          <div class="term-out">→ <span class="term-highlight">AWS</span> (EC2, S3) | Redis | Maven</div>
-          <div class="term-out">→ <span class="term-highlight">Node.js</span> | Git | GitLab | Agile</div>
-          <div style="margin-top:.5rem"><span class="term-prompt">$ </span><span class="term-cmd">status</span></div>
-          <div class="term-out">✓ Open to full-time opportunities<span class="cursor">█</span></div>
-        </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] px-4 pt-3 pb-5 space-y-1 shadow-lg">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">About</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">Projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors">
+          Get in Touch
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- STATS -->
-<div id="stats">
-  <div class="stats-grid">
-    <div><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
-    <div><div class="stat-num">65%</div><div class="stat-label">Data Load Time Cut</div></div>
-    <div><div class="stat-num">200+</div><div class="stat-label">Modules Delivered</div></div>
-    <div><div class="stat-num">60+</div><div class="stat-label">Enterprise Features</div></div>
-  </div>
-</div>
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden bg-grid-light dark:bg-grid-dark">
+      <!-- Subtle radial glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-blue-500/10 dark:bg-blue-500/10 blur-3xl"></div>
 
-<!-- ABOUT & SKILLS -->
-<section id="about">
-  <div class="container">
-    <div class="section-label">About Me</div>
-    <h2>Backend-first. Performance-obsessed.</h2>
-    <p style="color:var(--muted);max-width:680px;font-size:1rem;margin-bottom:3rem;line-height:1.8">
-      I'm a Java developer who thrives in complex backend systems. My edge is optimization — whether that's cutting SQL query times, reducing API latency, or architecting microservices that handle high-volume transactional loads. I've shipped 200+ modules across BPM platforms, enterprise ERPs, and e-commerce backends. I bring Agile discipline, strong communication, and a habit of writing code others can actually maintain.
-    </p>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Column: Value Proposition -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Live Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-medium tracking-wide">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              Available for Backend &amp; Java Roles
+            </div>
 
-    <div class="section-label">Technical Skills</div>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-icon">☕</div>
-        <div class="skill-name">Core Java & Frameworks</div>
-        <div class="skill-tags">
-          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring MVC</span><span class="tag">J2EE</span><span class="tag">Hibernate</span><span class="tag">JWT</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🔗</div>
-        <div class="skill-name">APIs & Architecture</div>
-        <div class="skill-tags">
-          <span class="tag">REST APIs</span><span class="tag">Microservices</span><span class="tag">Meteor</span><span class="tag">AJAX</span><span class="tag">JSON</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🗄️</div>
-        <div class="skill-name">Databases</div>
-        <div class="skill-tags">
-          <span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQL Server</span><span class="tag">Redis</span><span class="tag">Stored Procs</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">☁️</div>
-        <div class="skill-name">Cloud & DevOps</div>
-        <div class="skill-tags">
-          <span class="tag">AWS EC2</span><span class="tag">AWS S3</span><span class="tag">Git</span><span class="tag">GitLab</span><span class="tag">Maven</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🌐</div>
-        <div class="skill-name">Web & Frontend</div>
-        <div class="skill-tags">
-          <span class="tag">Node.js</span><span class="tag">jQuery</span><span class="tag">HTML</span><span class="tag">CSS</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🛠️</div>
-        <div class="skill-name">Tools & Process</div>
-        <div class="skill-tags">
-          <span class="tag">Postman</span><span class="tag">Eclipse</span><span class="tag">Agile/Scrum</span><span class="tag">Code Reviews</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+            <!-- Headline & Subtitle -->
+            <div class="space-y-2">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                Prajwal Gadakh
+              </h1>
+              <p class="text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-400 tracking-tight">
+                Java &amp; Backend Engineer
+              </p>
+            </div>
 
-<!-- EXPERIENCE -->
-<section id="experience" style="background:var(--surface)">
-  <div class="container">
-    <div class="section-label">Experience</div>
-    <h2>Where I've Built Things</h2>
-    <div class="exp-list">
+            <!-- Concise Pitch -->
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+              3+ years architecting scalable microservices, high-throughput REST APIs, and enterprise backend systems. Focused on latency reduction, clean architecture, and reliable production delivery.
+            </p>
 
-      <div class="exp-card">
-        <div class="exp-meta">
-          <div>
-            <div class="exp-role">Java Developer</div>
-            <div class="exp-company">Gridscape Solutions · Vadodara</div>
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                Contact Me
+              </a>
+
+              <a
+                href="#experience"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-slate-800 dark:text-slate-200 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                View Experience
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                onclick="copyText('prajwalgadakh.4455@gmail.com', 'Email copied to clipboard')"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                Copy Email
+              </button>
+            </div>
           </div>
-          <span class="exp-date">Nov 2023 – Present</span>
-        </div>
-        <ul class="exp-bullets">
-          <li>Built and maintained RESTful backend services using Spring Boot, Hibernate, and Microservices architecture spanning 60+ enterprise system features.</li>
-          <li>Reduced API latency by profiling and refactoring Java backend workflows and database query patterns, improving throughput for high-traffic endpoints.</li>
-          <li>Integrated backend services with frontend via jQuery, AJAX, and JSON for seamless data exchange.</li>
-          <li>Authored technical specs and implemented business logic for complex, multi-stakeholder enterprise features.</li>
-          <li>Led source code management and release workflows on GitLab; actively participated in sprint planning and peer code reviews.</li>
-          <li>Introduced centralized exception handling and logging patterns that reduced production incident response time.</li>
-        </ul>
-      </div>
 
-      <div class="exp-card">
-        <div class="exp-meta">
-          <div>
-            <div class="exp-role">Junior Java Developer</div>
-            <div class="exp-company">Netxs Solutions · Ahmedabad</div>
+          <!-- Right Column: Refined IDE Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-xl bg-[#0F172A] border border-slate-800 dark:border-white/10 shadow-2xl overflow-hidden">
+              <!-- IDE Header Bar -->
+              <div class="flex items-center justify-between px-4 py-3 bg-[#161E2E] border-b border-white/[0.08]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                  <span class="ml-2 font-mono text-xs text-slate-400">DeveloperProfile.java</span>
+                </div>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  Java 17+
+                </span>
+              </div>
+
+              <!-- Syntax-Highlighted Java Code -->
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto text-slate-300">
+<pre><code><span class="text-purple-400">@Service</span>
+<span class="text-blue-400">public class</span> <span class="text-amber-300">DeveloperProfile</span> {
+
+  <span class="text-blue-400">private final</span> String name = <span class="text-emerald-400">"Prajwal Gadakh"</span>;
+  <span class="text-blue-400">private final</span> String role = <span class="text-emerald-400">"Java &amp; Backend Developer"</span>;
+  <span class="text-blue-400">private final</span> String experience = <span class="text-emerald-400">"3+ Years"</span>;
+  <span class="text-blue-400">private final</span> String location = <span class="text-emerald-400">"Nashik, India"</span>;
+
+  <span class="text-blue-400">private final</span> List&lt;String&gt; coreStack = List.of(
+    <span class="text-emerald-400">"Java"</span>, <span class="text-emerald-400">"Spring Boot"</span>, <span class="text-emerald-400">"Microservices"</span>,
+    <span class="text-emerald-400">"Hibernate"</span>, <span class="text-emerald-400">"REST APIs"</span>, <span class="text-emerald-400">"SQL Server"</span>
+  );
+
+  <span class="text-blue-400">private final</span> List&lt;String&gt; cloud = List.of(
+    <span class="text-emerald-400">"AWS EC2"</span>, <span class="text-emerald-400">"AWS S3"</span>, <span class="text-emerald-400">"Redis"</span>, <span class="text-emerald-400">"GitLab CI"</span>
+  );
+
+  <span class="text-blue-400">public</span> Status <span class="text-sky-300">getAvailability</span>() {
+    <span class="text-blue-400">return</span> Status.<span class="text-emerald-400">OPEN_TO_FULL_TIME</span>;
+  }
+}</code></pre>
+              </div>
+            </div>
           </div>
-          <span class="exp-date">Jan 2023 – Oct 2023</span>
         </div>
-        <ul class="exp-bullets">
-          <li>Contributed backend functionality across 200+ modules in a large-scale Business Process Management application.</li>
-          <li>Reduced data loading time by 65% by rewriting core Java processing logic and optimizing SQL Server queries with proper indexing strategies.</li>
-          <li>Designed reusable J2EE components that significantly reduced code duplication across the team codebase.</li>
-          <li>Developed SQL Server stored procedures for high-volume transactional data operations, improving data integrity and performance.</li>
-          <li>Collaborated with cross-functional teams to define data models and API contracts, improving dev-to-QA handoff efficiency.</li>
-        </ul>
       </div>
+    </section>
 
-      <div class="exp-card">
-        <div class="exp-meta">
-          <div>
-            <div class="exp-role">Java Developer Intern</div>
-            <div class="exp-company">Softcrowd Technologies · Nashik</div>
+    <!-- ==================== IMPACT METRICS BAR ==================== -->
+    <section aria-label="Key Impact Metrics" class="border-y border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#111827]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-slate-200 dark:divide-white/[0.08]">
+          <div class="text-center lg:px-6 reveal">
+            <div class="font-mono text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">3+</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Years Experience</div>
           </div>
-          <span class="exp-date">Jan 2022 – Apr 2022</span>
+          <div class="text-center lg:px-6 reveal">
+            <div class="font-mono text-3xl sm:text-4xl font-bold text-blue-600 dark:text-blue-400 tracking-tight">65%</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Data Load Time Reduced</div>
+          </div>
+          <div class="text-center lg:px-6 reveal">
+            <div class="font-mono text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">200+</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Enterprise Modules Delivered</div>
+          </div>
+          <div class="text-center lg:px-6 reveal">
+            <div class="font-mono text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">60+</div>
+            <div class="mt-1.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Production Features Shipped</div>
+          </div>
         </div>
-        <ul class="exp-bullets">
-          <li>Performed load testing on e-commerce platforms to surface backend performance bottlenecks and propose code-level fixes.</li>
-          <li>Cut average page load time by 50% through targeted backend code refactoring and caching improvements.</li>
-          <li>Assisted senior engineers in debugging and regression testing of backend services under tight sprint timelines.</li>
-        </ul>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="container">
-    <div class="section-label">Key Achievements</div>
-    <h2>Numbers That Matter</h2>
-    <div class="ach-grid">
-      <div class="ach-card">
-        <div class="ach-num">65%</div>
-        <div class="ach-desc">Reduction in data loading time at Netxs Solutions by rewriting Java processing logic and optimizing SQL Server queries.</div>
-      </div>
-      <div class="ach-card">
-        <div class="ach-num">50%</div>
-        <div class="ach-desc">Faster e-commerce page loads at Softcrowd Technologies through backend refactoring and smart caching.</div>
-      </div>
-      <div class="ach-card">
-        <div class="ach-num">200+</div>
-        <div class="ach-desc">BPM application modules built and maintained, handling high-volume transactional workloads at scale.</div>
-      </div>
-      <div class="ach-card">
-        <div class="ach-num">60+</div>
-        <div class="ach-desc">Enterprise system features designed, specced, and shipped at Gridscape Solutions across production microservices.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" style="background:var(--surface)">
-  <div class="container">
-    <div class="section-label">Projects</div>
-    <h2>Things I've Shipped</h2>
-    <div class="proj-grid">
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <span class="proj-title">BPM Enterprise Platform</span>
-          <span class="proj-badge">Spring Boot</span>
+    <!-- ==================== ABOUT & TECHNICAL EXPERTISE ==================== -->
+    <section id="about" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
+            About &amp; Expertise
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Backend-first engineering, built for scale and reliability.
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            I specialize in building resilient Java backend systems that handle high-volume enterprise workloads. My focus is measurable performance — from optimizing complex SQL queries and cutting API latency to architecting modular microservices. Across 200+ delivered modules in BPM platforms, enterprise ERPs, and e-commerce backends, I bring Agile discipline, clear technical communication, and maintainable code.
+          </p>
         </div>
-        <p class="proj-desc">Large-scale Business Process Management system with 200+ functional modules. Optimized SQL queries and rewrote Java processing layers to achieve a 65% reduction in data load times.</p>
-        <div class="skill-tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL Server</span><span class="tag">J2EE</span></div>
-      </div>
 
-      <div class="proj-card">
-        <div class="proj-header">
-          <span class="proj-title">Microservices API Suite</span>
-          <span class="proj-badge">Microservices</span>
+        <!-- 6 Structured Skill Cards -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Core Java & Frameworks -->
+          <div class="reveal p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Core Java &amp; Frameworks</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Java</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Spring Boot</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Spring MVC</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">J2EE</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Hibernate</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">JWT</span>
+            </div>
+          </div>
+
+          <!-- Card 2: APIs & Architecture -->
+          <div class="reveal p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+                <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+                <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+                <path d="M12 12V8"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">APIs &amp; Architecture</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">REST APIs</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Microservices</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Meteor</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">AJAX</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">JSON</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Databases & Caching -->
+          <div class="reveal p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+                <path d="M3 12A9 3 0 0 0 21 12"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Databases &amp; Caching</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">MySQL</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">SQL Server</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Redis</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Stored Procedures</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Cloud & DevOps -->
+          <div class="reveal p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Cloud &amp; DevOps</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">AWS EC2</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">AWS S3</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Git</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">GitLab CI</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Maven</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Web & Integration -->
+          <div class="reveal p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Web &amp; Integration</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">jQuery</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">HTML5</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">CSS3</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Tools & Practices -->
+          <div class="reveal p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-colors shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Tools &amp; Practices</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Postman</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Eclipse</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Agile / Scrum</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06]">Code Reviews</span>
+            </div>
+          </div>
         </div>
-        <p class="proj-desc">Designed and built a suite of RESTful microservices covering 60+ enterprise features with Spring Boot and Hibernate, integrated with frontend via AJAX/JSON pipelines.</p>
-        <div class="skill-tags"><span class="tag">Microservices</span><span class="tag">REST API</span><span class="tag">Hibernate</span><span class="tag">JWT</span></div>
       </div>
+    </section>
 
-      <div class="proj-card">
-        <div class="proj-header">
-          <span class="proj-title">E-Commerce Backend Overhaul</span>
-          <span class="proj-badge">Optimization</span>
+    <!-- ==================== PROFESSIONAL EXPERIENCE ==================== -->
+    <section id="experience" class="py-20 sm:py-24 bg-slate-50/80 dark:bg-[#111827]/60 border-y border-slate-200 dark:border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
+            Career Timeline
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Professional Experience
+          </h2>
         </div>
-        <p class="proj-desc">Performance audit and backend overhaul for a high-traffic e-commerce platform. Identified bottlenecks via load testing and applied refactoring strategies cutting page load time by 50%.</p>
-        <div class="skill-tags"><span class="tag">Java</span><span class="tag">Load Testing</span><span class="tag">Caching</span><span class="tag">MySQL</span></div>
-      </div>
 
-      <div class="proj-card">
-        <div class="proj-header">
-          <span class="proj-title">Reusable J2EE Component Library</span>
-          <span class="proj-badge">DX</span>
+        <!-- Vertical Timeline -->
+        <div class="relative border-l border-slate-300 dark:border-white/10 ml-3 sm:ml-4 space-y-10">
+
+          <!-- Role 1: Gridscape Solutions -->
+          <article class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 ring-4 ring-slate-50 dark:ring-[#111827]"></span>
+            <div class="p-6 sm:p-8 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Java Developer</h3>
+                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mt-0.5">
+                    Gridscape Solutions &middot; Vadodara
+                  </p>
+                </div>
+                <span class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+                  Nov 2023 &ndash; Present
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span>Built and maintained RESTful backend services using Spring Boot, Hibernate, and Microservices architecture spanning 60+ enterprise system features.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span>Reduced API latency by profiling and refactoring Java backend workflows and database query patterns, improving throughput for high-traffic endpoints.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span>Integrated backend services with frontend via jQuery, AJAX, and JSON for seamless data exchange.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span>Authored technical specifications and implemented business logic for complex, multi-stakeholder enterprise features.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span>Led source code management and release workflows on GitLab; actively contributed to sprint planning and peer code reviews.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span>Introduced centralized exception handling and logging patterns that reduced production incident response time.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2: Netxs Solutions -->
+          <article class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-[#111827]"></span>
+            <div class="p-6 sm:p-8 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Junior Java Developer</h3>
+                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mt-0.5">
+                    Netxs Solutions &middot; Ahmedabad
+                  </p>
+                </div>
+                <span class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10">
+                  Jan 2023 &ndash; Oct 2023
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Contributed backend functionality across 200+ modules in a large-scale Business Process Management application.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Reduced data loading time by 65% by rewriting core Java processing logic and optimizing SQL Server queries with proper indexing strategies.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Designed reusable J2EE components that significantly reduced code duplication across the team codebase.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Developed SQL Server stored procedures for high-volume transactional data operations, improving data integrity and performance.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Collaborated with cross-functional teams to define data models and API contracts, improving dev-to-QA handoff efficiency.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3: Softcrowd Technologies -->
+          <article class="relative pl-8 sm:pl-10 reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-[#111827]"></span>
+            <div class="p-6 sm:p-8 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Java Developer Intern</h3>
+                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mt-0.5">
+                    Softcrowd Technologies &middot; Nashik
+                  </p>
+                </div>
+                <span class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10">
+                  Jan 2022 &ndash; Apr 2022
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Performed load testing on e-commerce platforms to surface backend performance bottlenecks and propose code-level fixes.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Cut average page load time by 50% through targeted backend code refactoring and caching improvements.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                  <span>Assisted senior engineers in debugging and regression testing of backend services under tight sprint timelines.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
         </div>
-        <p class="proj-desc">Built a shared library of reusable J2EE components that eliminated duplicate code patterns across a multi-team codebase, improving maintainability and onboarding speed.</p>
-        <div class="skill-tags"><span class="tag">J2EE</span><span class="tag">Java</span><span class="tag">Maven</span><span class="tag">GitLab</span></div>
       </div>
+    </section>
 
-      <div class="proj-card">
-        <div class="proj-header">
-          <span class="proj-title">AWS Cloud-Backed Services</span>
-          <span class="proj-badge">Cloud</span>
+    <!-- ==================== FEATURED PROJECTS ==================== -->
+    <section id="projects" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="font-mono text-xs font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
+              Selected Work
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Featured Projects
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08]" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white dark:bg-[#161E2E] text-slate-900 dark:text-white shadow-sm">
+              All
+            </button>
+            <button type="button" data-filter="architecture" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Architecture
+            </button>
+            <button type="button" data-filter="optimization" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Optimization
+            </button>
+            <button type="button" data-filter="cloud-data" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Cloud &amp; Data
+            </button>
+          </div>
         </div>
-        <p class="proj-desc">Deployed and maintained backend services on AWS EC2 with S3 object storage integration. Managed infrastructure configuration and deployment pipelines in GitLab CI workflows.</p>
-        <div class="skill-tags"><span class="tag">AWS EC2</span><span class="tag">AWS S3</span><span class="tag">Spring Boot</span><span class="tag">GitLab</span></div>
-      </div>
 
-      <div class="proj-card">
-        <div class="proj-header">
-          <span class="proj-title">High-Volume Transactional DB Layer</span>
-          <span class="proj-badge">SQL</span>
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Project 1 -->
+          <article data-category="optimization" class="project-card reveal flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  Optimization
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">-65% Load Time</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">BPM Enterprise Platform</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Large-scale Business Process Management system spanning 200+ functional modules. Optimized SQL Server queries and rewrote Java processing layers to achieve a 65% reduction in data load times.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Java</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Spring Boot</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">SQL Server</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">J2EE</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-category="architecture" class="project-card reveal flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">
+                  Architecture
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">60+ Features</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Microservices API Suite</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Designed and delivered a suite of RESTful microservices covering 60+ enterprise features using Spring Boot, Hibernate, and JWT authentication, integrated with frontend AJAX/JSON pipelines.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Microservices</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">REST API</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Hibernate</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">JWT</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-category="optimization" class="project-card reveal flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  Optimization
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">-50% Page Load</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">E-Commerce Backend Overhaul</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Performance audit and backend overhaul for a high-traffic e-commerce platform. Identified bottlenecks through load testing and applied refactoring and caching strategies cutting page load time by 50%.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Java</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Load Testing</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Caching</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">MySQL</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-category="architecture" class="project-card reveal flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">
+                  Architecture
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Shared Library</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reusable J2EE Component Library</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Built a shared internal library of reusable J2EE components that eliminated duplicate code patterns across multi-team codebases, improving maintainability and developer onboarding speed.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">J2EE</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Java</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Maven</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">GitLab</span>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article data-category="cloud-data" class="project-card reveal flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20">
+                  Cloud &amp; Data
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">AWS + CI/CD</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">AWS Cloud-Backed Services</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Deployed and maintained production backend services on AWS EC2 with S3 object storage integration, managing infrastructure configuration and automated GitLab CI deployment pipelines.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">AWS EC2</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">AWS S3</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Spring Boot</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">GitLab</span>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article data-category="cloud-data" class="project-card reveal flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/40 transition-all shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20">
+                  Cloud &amp; Data
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">High Throughput</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">High-Volume Transactional DB Layer</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Engineered SQL Server stored procedures and data access patterns for enterprise transactional systems processing thousands of records per minute with strict consistency guarantees.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">SQL Server</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Stored Procs</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Hibernate</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">Redis</span>
+            </div>
+          </article>
+
         </div>
-        <p class="proj-desc">Engineered SQL Server stored procedures and data access patterns for enterprise transactional systems processing thousands of records per minute with consistency guarantees.</p>
-        <div class="skill-tags"><span class="tag">SQL Server</span><span class="tag">Stored Procs</span><span class="tag">Hibernate</span><span class="tag">Redis</span></div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+    <section id="education" class="py-20 sm:py-24 bg-slate-50/80 dark:bg-[#111827]/60 border-y border-slate-200 dark:border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
+            Credentials
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Education &amp; Certifications
+          </h2>
+        </div>
 
-<!-- EDUCATION & CERTS -->
-<section id="education">
-  <div class="container">
-    <div class="section-label">Education & Certifications</div>
-    <h2>Credentials</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
-      <div class="exp-card">
-        <div class="exp-role">Bachelor of Computer Applications (BCA)</div>
-        <div class="exp-company">CMCS College, Nashik, Maharashtra</div>
-        <div class="exp-date" style="display:inline-block;margin-top:.75rem">2019 – 2022</div>
-        <ul class="exp-bullets" style="margin-top:1rem">
-          <li>DOST-SEI Scholar — Academic Merit Award</li>
-          <li>President, Computer Science Club</li>
-        </ul>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Education Card -->
+          <div class="reveal p-6 sm:p-8 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+                  <path d="M22 10v6"></path>
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Bachelor of Computer Applications (BCA)</h3>
+                <p class="text-sm text-blue-600 dark:text-blue-400 font-medium">CMCS College, Nashik, Maharashtra</p>
+              </div>
+            </div>
+            <div class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10 mb-4">
+              2019 &ndash; 2022
+            </div>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                <span>DOST-SEI Scholar &mdash; Academic Merit Award</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                <span>President, Computer Science Club</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="reveal p-6 sm:p-8 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Certifications &amp; Continuous Learning</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Verified Backend &amp; Cloud Credentials</p>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span><strong class="text-slate-900 dark:text-white font-medium">Master Diploma in Full Stack Java Developer</strong> &mdash; Profound Edutech</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span><strong class="text-slate-900 dark:text-white font-medium">Spring Boot 3 &amp; Spring Framework 6</strong> &mdash; Udemy</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Actively pursuing <strong class="text-slate-900 dark:text-white font-medium">AWS Certified Developer &ndash; Associate</strong></span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="exp-card">
-        <div class="exp-role">Certifications</div>
-        <ul class="exp-bullets" style="margin-top:.5rem">
-          <li>Master Diploma in Full Stack Java Developer — Profound Edutech</li>
-          <li>Spring Boot 3 & Spring Framework 6 — Udemy</li>
-          <li>Actively pursuing AWS Developer Associate certification</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- HIRE ME CTA -->
-<section id="hire">
-  <div class="container">
-    <div class="hire-box">
-      <div class="section-label" style="justify-content:center">Open to Opportunities</div>
-      <h2 class="hire-title">Let's build something<br><em>fast, scalable & reliable.</em></h2>
-      <p class="hire-sub">I'm actively looking for backend / Java developer roles where I can bring measurable impact. If you need someone who can cut latency, architect microservices, and ship features — let's talk.</p>
-      <div class="hire-actions">
-        <a class="btn-primary" href="mailto:prajwalgadakh.4455@gmail.com">📧 Email Me Directly</a>
-        <a class="btn-outline" href="https://linkedin.com/in/prajwal-gadakh" target="_blank">LinkedIn Profile</a>
-        <a class="btn-outline" href="https://github.com/prajwalgadakhchandori" target="_blank">GitHub</a>
-      </div>
-      <p class="hire-email">Drop me a line at <a href="mailto:prajwalgadakh.4455@gmail.com">prajwalgadakh.4455@gmail.com</a> · +91-7499300215</p>
-    </div>
-  </div>
-</section>
+    <!-- ==================== CONTACT & CTA SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Dignified CTA Banner -->
+        <div class="reveal rounded-2xl bg-slate-900 dark:bg-[#161E2E] border border-slate-800 dark:border-white/[0.08] p-8 sm:p-12 text-center shadow-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Open to Full-Time Opportunities
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white max-w-2xl mx-auto">
+            Let&rsquo;s build fast, scalable, and reliable backend systems.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+            I&rsquo;m actively exploring full-time Java &amp; Backend Developer roles where I can drive measurable performance improvements and ship production-grade microservices.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="mailto:prajwalgadakh.4455@gmail.com"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Email Me Directly
+            </a>
+            <a
+              href="https://linkedin.com/in/prajwal-gadakh"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium border border-white/10 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/prajwalgadakhchandori"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium border border-white/10 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="section-label">Get in Touch</div>
-    <h2>Contact</h2>
-    <div class="contact-grid">
-      <a class="contact-card" href="mailto:prajwalgadakh.4455@gmail.com">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-label">Email</div>
-        <div class="contact-val">prajwalgadakh.4455@gmail.com</div>
+        <!-- Direct Contact Grid with Click-to-Copy -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Email (Click to Copy) -->
+          <button
+            type="button"
+            onclick="copyText('prajwalgadakh.4455@gmail.com', 'Email copied to clipboard')"
+            class="reveal group text-left p-5 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 group-hover:text-blue-500 transition-colors">Copy</span>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">Email</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white break-all">prajwalgadakh.4455@gmail.com</div>
+          </button>
+
+          <!-- Phone (Click to Copy) -->
+          <button
+            type="button"
+            onclick="copyText('+91-7499300215', 'Phone number copied to clipboard')"
+            class="reveal group text-left p-5 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 group-hover:text-blue-500 transition-colors">Copy</span>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">Phone</div>
+            <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">+91-7499300215</div>
+          </button>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://linkedin.com/in/prajwal-gadakh"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group p-5 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 transition-all shadow-sm"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
+              </svg>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">LinkedIn</div>
+            <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white truncate">in/prajwal-gadakh</div>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/prajwalgadakhchandori"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group p-5 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] hover:border-blue-500/40 transition-all shadow-sm"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
+              </svg>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">GitHub</div>
+            <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white truncate">prajwalgadakhchandori</div>
+          </a>
+
+          <!-- Location -->
+          <div class="reveal p-5 rounded-xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/[0.08] shadow-sm">
+            <div class="mb-3">
+              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">Location</div>
+            <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Nashik, Maharashtra, India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-white/[0.08] py-8 bg-slate-50/50 dark:bg-[#0B0F17]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 Prajwal Gadakh &middot; Java &amp; Backend Developer &middot; Nashik, India</p>
+      <a href="#hero" class="inline-flex items-center gap-1.5 font-mono text-xs hover:text-slate-900 dark:hover:text-white transition-colors">
+        Back to top
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
       </a>
-      <a class="contact-card" href="tel:+917499300215">
-        <div class="contact-icon">📱</div>
-        <div class="contact-label">Phone</div>
-        <div class="contact-val">+91-7499300215</div>
-      </a>
-      <a class="contact-card" href="https://linkedin.com/in/prajwal-gadakh" target="_blank">
-        <div class="contact-icon">💼</div>
-        <div class="contact-label">LinkedIn</div>
-        <div class="contact-val">linkedin.com/in/prajwal-gadakh</div>
-      </a>
-      <a class="contact-card" href="https://github.com/prajwalgadakhchandori" target="_blank">
-        <div class="contact-icon">🐙</div>
-        <div class="contact-label">GitHub</div>
-        <div class="contact-val">github.com/prajwalgadakhchandori</div>
-      </a>
-      <a class="contact-card" href="#">
-        <div class="contact-icon">📍</div>
-        <div class="contact-label">Location</div>
-        <div class="contact-val">Nashik, Maharashtra, India</div>
-      </a>
     </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg border border-white/10 dark:border-slate-200"
+  >
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
   </div>
-</section>
 
-<footer>
-  <p>Built with ☕ · Prajwal Gadakh © 2026 · Available for immediate hiring</p>
-</footer>
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      // 1. Theme Toggle (Light / Dark Mode)
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
 
+      // Load saved theme preference if available
+      try {
+        const savedTheme = localStorage.getItem('pg-portfolio-theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else {
+          htmlEl.classList.add('dark');
+        }
+      } catch (e) {
+        // Fallback to dark mode if localStorage is restricted
+        htmlEl.classList.add('dark');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('pg-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore storage errors in restricted contexts
+        }
+      });
+
+      // 2. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        openIcon.classList.toggle('hidden', open);
+        closeIcon.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // 3. Project Category Filter Tabs
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update active button styles
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-white', 'dark:bg-[#161E2E]', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-400');
+          });
+          btn.classList.add('bg-white', 'dark:bg-[#161E2E]', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+          // Filter cards
+          projectCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Scroll Reveal Animations (IntersectionObserver)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 5. Active Navigation Link Highlighting on Scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                  const isActive = link.getAttribute('data-nav') === id;
+                  link.classList.toggle('text-blue-600', isActive);
+                  link.classList.toggle('dark:text-blue-400', isActive);
+                  link.classList.toggle('bg-blue-500/10', isActive);
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px' }
+        );
+        sections.forEach((sec) => sectionObserver.observe(sec));
+      }
+
+      // 6. Click-to-Copy Utility with Toast Feedback
+      let toastTimer = null;
+      window.copyText = function (text, message) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(message || 'Copied to clipboard');
+        } catch (err) {
+          showToast('Unable to copy automatically');
+        }
+      };
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        toastMsg.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+    })();
+  </script>
 </body>
 </html>
